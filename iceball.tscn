@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b6we5k1deb4ay"]
+
+[ext_resource type="Texture2D" uid="uid://bov2ld8sqf0l0" path="res://sprites/iceball.png" id="1_7truq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uq5xa"]
+radius = 4.0
+
+[node name="Iceball" type="RigidBody2D" unique_id=1907846127]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1561978728]
+shape = SubResource("CircleShape2D_uq5xa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1107757543]
+texture = ExtResource("1_7truq")

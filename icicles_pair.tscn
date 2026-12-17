@@ -16,6 +16,7 @@ sprite = NodePath("Bottom/Sprite2D")
 [node name="Bottom" type="StaticBody2D" parent="." unique_id=1034853365]
 texture_filter = 1
 position = Vector2(0, 158)
+collision_layer = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Bottom" unique_id=1603496189]
 texture = ExtResource("1_cvt7c")
@@ -27,6 +28,7 @@ shape = SubResource("RectangleShape2D_3tyr6")
 [node name="Top" type="StaticBody2D" parent="." unique_id=1370608134]
 texture_filter = 1
 position = Vector2(0, 22)
+collision_layer = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Top" unique_id=574686117]
 texture = ExtResource("1_cvt7c")

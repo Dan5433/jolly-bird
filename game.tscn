@@ -11,11 +11,13 @@
 [ext_resource type="Texture2D" uid="uid://d0gxq7xe86ng7" path="res://sprites/clouds/4.png" id="6_iotsf"]
 [ext_resource type="PackedScene" uid="uid://b4yy6gjm4dwxn" path="res://clouds/cloud.tscn" id="7_mfdv2"]
 [ext_resource type="PackedScene" uid="uid://blujuagkp3wkx" path="res://icicles_pair.tscn" id="11_mfdv2"]
+[ext_resource type="Script" uid="uid://dk5tcgefu043y" path="res://iceball_manager.gd" id="12_215e1"]
 [ext_resource type="Script" uid="uid://df6owg3vebtay" path="res://start_text.gd" id="12_iotsf"]
 [ext_resource type="Script" uid="uid://cv6tl5u2ssguo" path="res://score.gd" id="13_lc2xo"]
+[ext_resource type="PackedScene" uid="uid://b6we5k1deb4ay" path="res://iceball.tscn" id="14_215e1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
-radius = 7.0
+radius = 5.5
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gt8fi"]
 
@@ -38,14 +40,15 @@ height_variation = 10.0
 [node name="Player" type="CharacterBody2D" parent="." unique_id=785487412]
 process_mode = 3
 position = Vector2(50, 80)
+collision_mask = 3
 script = ExtResource("1_e2o6t")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1452261438]
-position = Vector2(0, 2.5)
-shape = SubResource("CircleShape2D_3tyr6")
 
 [node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=2050895614]
 texture = ExtResource("1_80nbo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1452261438]
+position = Vector2(0, 3.5)
+shape = SubResource("CircleShape2D_3tyr6")
 
 [node name="PipesManager" type="Node2D" parent="." unique_id=1342800077]
 position = Vector2(320, 0)
@@ -54,13 +57,23 @@ icicles_prefab = ExtResource("11_mfdv2")
 speed = 200.0
 height_variation = 20.0
 
+[node name="IceballManager" type="Node2D" parent="." unique_id=397671326]
+position = Vector2(320, 90)
+script = ExtResource("12_215e1")
+iceball = ExtResource("14_215e1")
+height_variation = 0.0
+x_force_range = Vector2(-400, -600)
+y_force_range = Vector2(-200, -400)
+
 [node name="Ground" type="StaticBody2D" parent="." unique_id=659813483]
 position = Vector2(0, 180)
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1602334670]
 shape = SubResource("WorldBoundaryShape2D_gt8fi")
 
 [node name="Ceiling" type="StaticBody2D" parent="." unique_id=31896448]
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=18044088]
 shape = SubResource("WorldBoundaryShape2D_mfdv2")
