@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b4yy6gjm4dwxn"]
+
+[ext_resource type="Script" uid="uid://bnlgog5iu675g" path="res://clouds/cloud.gd" id="1_7pk5w"]
+
+[node name="Cloud" type="Sprite2D" unique_id=1114622172]
+script = ExtResource("1_7pk5w")
