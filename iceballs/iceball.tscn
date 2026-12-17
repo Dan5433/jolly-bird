@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b6we5k1deb4ay"]
 
-[ext_resource type="Script" uid="uid://c5ucdx8ugk3cl" path="res://iceball.gd" id="1_2rw5a"]
+[ext_resource type="Script" uid="uid://c5ucdx8ugk3cl" path="res://iceballs/iceball.gd" id="1_2rw5a"]
 [ext_resource type="Texture2D" uid="uid://bov2ld8sqf0l0" path="res://sprites/iceball.png" id="1_7truq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uq5xa"]
