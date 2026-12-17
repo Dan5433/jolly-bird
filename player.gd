@@ -1,16 +1,44 @@
 extends CharacterBody2D
 
 
+signal death
+
 const JUMP_VELOCITY = -250.0
 @onready var sprite: Sprite2D = $Sprite2D
 
 
+var alive := true
+var started := false
+
+
+func _ready() -> void:
+	get_tree().paused = true
+
+
 func _physics_process(delta: float) -> void:
-	velocity += get_gravity() * delta
-		
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_just_pressed("jump") and alive:
 		velocity.y = JUMP_VELOCITY
 		
+		if not started:
+			get_tree().paused = false
+			started = true
+			
+	if not started:
+		return
+	
+	velocity += get_gravity() * delta
 	sprite.rotation_degrees = lerp(-25, 40, velocity.y / 600.0)
 	
+	if get_slide_collision_count() > 0:
+		die()
+		
 	move_and_slide()
+
+func die():
+	velocity.y = JUMP_VELOCITY
+	
+	alive = false
+	collision_mask = 0
+	death.emit()
+	
+	get_tree().paused = true

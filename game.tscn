@@ -15,6 +15,11 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
 radius = 7.0
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gt8fi"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_mfdv2"]
+normal = Vector2(0, 1)
+
 [node name="Node2D" type="Node2D" unique_id=763468651]
 texture_filter = 1
 
@@ -30,6 +35,7 @@ cloud_prefab = ExtResource("7_mfdv2")
 height_variation = 10.0
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=785487412]
+process_mode = 3
 position = Vector2(50, 50)
 script = ExtResource("1_e2o6t")
 
@@ -46,3 +52,14 @@ script = ExtResource("3_feb5d")
 icicles_prefab = ExtResource("11_mfdv2")
 speed = 200.0
 height_variation = 20.0
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=659813483]
+position = Vector2(0, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1602334670]
+shape = SubResource("WorldBoundaryShape2D_gt8fi")
+
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=31896448]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=18044088]
+shape = SubResource("WorldBoundaryShape2D_mfdv2")
