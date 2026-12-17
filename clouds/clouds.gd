@@ -37,3 +37,10 @@ func spawn_cloud(x: float):
 
 func new_cloud():
 	spawn_cloud(viewport_width * 6 / 5)
+
+
+func _on_player_retry() -> void:
+	for cloud: Node2D in get_children():
+		cloud.free()
+		
+	_ready()

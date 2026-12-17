@@ -28,3 +28,10 @@ func launch_iceball():
 	var force = Vector2(randf_range(x_force_range.x,x_force_range.y),randf_range(y_force_range.x,y_force_range.y))
 	instance.apply_central_impulse(force)
 	add_child(instance)
+
+
+func _on_player_retry() -> void:
+	for child in get_children():
+		child.free()
+	
+	_ready()

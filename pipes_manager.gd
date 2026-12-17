@@ -30,3 +30,10 @@ func new_icicle():
 	spawn_icicles(0)
 	
 	pipe_passed.emit()
+
+
+func _on_player_retry() -> void:
+	for icicle: Node2D in get_children():
+		icicle.free()
+	
+	_ready()
