@@ -1,5 +1,6 @@
 extends Node2D
 
+signal pipe_passed
 
 @export var icicles_prefab: PackedScene
 @export var speed := 50.0
@@ -22,5 +23,10 @@ func spawn_icicles(x: float):
 	
 	icicles.position.x = x
 	icicles.position.y = randf_range(-height_variation, height_variation)
-	icicles.left_screen.connect(spawn_icicles.bind(0))
+	icicles.left_screen.connect(new_icicle)
 	add_child(icicles)
+
+func new_icicle():
+	spawn_icicles(0)
+	
+	pipe_passed.emit()

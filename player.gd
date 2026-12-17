@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 
 signal death
+signal start
 
 const JUMP_VELOCITY = -250.0
 @onready var sprite: Sprite2D = $Sprite2D
@@ -20,8 +21,9 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		
 		if not started:
-			get_tree().paused = false
+			start.emit()
 			started = true
+			get_tree().paused = false
 			
 	if not started:
 		return
