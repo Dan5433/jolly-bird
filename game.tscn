@@ -45,3 +45,4 @@ position = Vector2(320, 0)
 script = ExtResource("3_feb5d")
 icicles_prefab = ExtResource("11_mfdv2")
 speed = 200.0
+height_variation = 20.0

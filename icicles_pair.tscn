@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://bnlgog5iu675g" path="res://scrolling_object.gd" id="1_wjy7e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3tyr6"]
-size = Vector2(5, 69)
+size = Vector2(5, 84)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_auhbp"]
+size = Vector2(5, 84)
 
 [node name="Icicles Pair" type="Node2D" unique_id=645034386 node_paths=PackedStringArray("sprite")]
 script = ExtResource("1_wjy7e")
@@ -31,4 +34,4 @@ flip_v = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Top" unique_id=1838893429]
 position = Vector2(1, 0)
-shape = SubResource("RectangleShape2D_3tyr6")
+shape = SubResource("RectangleShape2D_auhbp")
