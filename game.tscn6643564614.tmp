@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cajibr41h8sf2"]
+
+[ext_resource type="Texture2D" uid="uid://c7emdj4jb2km2" path="res://sprites/bird.png" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://e80unmabcfiy" path="res://player.gd" id="1_e2o6t"]
+[ext_resource type="Script" uid="uid://dfktvo1jjwlyy" path="res://clouds/clouds.gd" id="2_7jktm"]
+[ext_resource type="Script" uid="uid://h477wddr6mu4" path="res://pipes_manager.gd" id="3_feb5d"]
+[ext_resource type="Texture2D" uid="uid://btle3v0m74ona" path="res://sprites/clouds/1.png" id="3_vef74"]
+[ext_resource type="Texture2D" uid="uid://22y27je7cxlg" path="res://sprites/bg.png" id="4_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://cu3khykuwjyv" path="res://sprites/clouds/2.png" id="4_hve3p"]
+[ext_resource type="Texture2D" uid="uid://dj051h3fcyg3d" path="res://sprites/clouds/3.png" id="5_mfdv2"]
+[ext_resource type="Texture2D" uid="uid://d0gxq7xe86ng7" path="res://sprites/clouds/4.png" id="6_iotsf"]
+[ext_resource type="PackedScene" uid="uid://b4yy6gjm4dwxn" path="res://clouds/cloud.tscn" id="7_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://blujuagkp3wkx" path="res://icicles_pair.tscn" id="11_mfdv2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
+radius = 7.0
+
+[node name="Node2D" type="Node2D" unique_id=763468651]
+texture_filter = 1
+
+[node name="Background" type="Sprite2D" parent="." unique_id=690706550]
+position = Vector2(160, 90)
+texture = ExtResource("4_fc0e3")
+
+[node name="Clouds" type="Node2D" parent="." unique_id=1623010657]
+position = Vector2(0, 35)
+script = ExtResource("2_7jktm")
+clouds = Array[Texture2D]([ExtResource("3_vef74"), ExtResource("4_hve3p"), ExtResource("5_mfdv2"), ExtResource("6_iotsf")])
+cloud_prefab = ExtResource("7_mfdv2")
+height_variation = 10.0
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=785487412]
+position = Vector2(50, 50)
+script = ExtResource("1_e2o6t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1452261438]
+position = Vector2(0, 2.5)
+shape = SubResource("CircleShape2D_3tyr6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=2050895614]
+texture = ExtResource("1_80nbo")
+
+[node name="PipesManager" type="Node2D" parent="." unique_id=1342800077]
+position = Vector2(320, 0)
+script = ExtResource("3_feb5d")
+icicles_prefab = ExtResource("11_mfdv2")
+speed = -100.0

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dj051h3fcyg3d" path="res://sprites/clouds/3.png" id="5_mfdv2"]
 [ext_resource type="Texture2D" uid="uid://d0gxq7xe86ng7" path="res://sprites/clouds/4.png" id="6_iotsf"]
 [ext_resource type="PackedScene" uid="uid://b4yy6gjm4dwxn" path="res://clouds/cloud.tscn" id="7_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://blujuagkp3wkx" path="res://icicles_pair.tscn" id="11_mfdv2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3tyr6"]
 radius = 7.0
@@ -22,7 +23,7 @@ position = Vector2(160, 90)
 texture = ExtResource("4_fc0e3")
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1623010657]
-position = Vector2(0, 30)
+position = Vector2(0, 35)
 script = ExtResource("2_7jktm")
 clouds = Array[Texture2D]([ExtResource("3_vef74"), ExtResource("4_hve3p"), ExtResource("5_mfdv2"), ExtResource("6_iotsf")])
 cloud_prefab = ExtResource("7_mfdv2")
@@ -40,4 +41,7 @@ shape = SubResource("CircleShape2D_3tyr6")
 texture = ExtResource("1_80nbo")
 
 [node name="PipesManager" type="Node2D" parent="." unique_id=1342800077]
+position = Vector2(320, 0)
 script = ExtResource("3_feb5d")
+icicles_prefab = ExtResource("11_mfdv2")
+speed = 200.0

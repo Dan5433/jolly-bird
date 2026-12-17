@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 	
 	
 func spawn_cloud(x: float):
-	var cloud := cloud_prefab.instantiate() as Cloud
+	var cloud := cloud_prefab.instantiate() as ScrollingObject
 	
 	cloud.texture = clouds.pick_random()
 	cloud.flip_h = randf() > 0.5
